@@ -100,8 +100,13 @@ public class Field {
         StringBuilder sb = new StringBuilder();
         Collections.sort(list);
         sb.append("points: ");
+        boolean moreThanOne = false;
         for (Point p : list) {
+            if (moreThanOne) {
+                sb.append(", ");
+            }
             sb.append(p.toString());
+            moreThanOne = true;
         }
         return sb.toString();
     }
