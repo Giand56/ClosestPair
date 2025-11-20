@@ -1,5 +1,6 @@
 package closest_pairs;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -31,6 +32,26 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
      */
     public int compareTo(IdentDistPairs other) {
         return Math.toIntExact(Math.round(this.distance - other.distance));
+    }
+
+    public String toString() {
+        DecimalFormat df = new DecimalFormat("#.##");
+        String distanceString = df.format(distance);
+        System.out.println("distance: " + distanceString);
+        StringBuilder sb = new StringBuilder();
+        sb.append("pairs: ");
+        boolean moreThanOnePair = false;
+        for (Pair p : list) {
+            Point p1 = p.getPoint1();
+            Point p2 = p.getPoint2();
+            if (moreThanOnePair) {
+                sb.append(", ");
+            }
+            sb.append("(" + p1.getX() + ", " + p1.getY() +
+                    ") - (" + p2.getX() + ", " + p2.getY()+ ")");
+            moreThanOnePair = true;
+        }
+        return sb.toString();
     }
 
     public boolean combine (IdentDistPairs identDistPairs) {

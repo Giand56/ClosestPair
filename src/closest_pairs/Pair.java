@@ -32,6 +32,14 @@ public class Pair implements Comparable<Pair> {
         return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2));
     }
 
+    public Point getPoint1 () {
+        return p1;
+    }
+
+    public Point getPoint2 () {
+        return p2;
+    }
+
     /**
      * compares this pair to the other pair by the distance of their points
      *

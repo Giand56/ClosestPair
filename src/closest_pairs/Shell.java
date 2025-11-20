@@ -54,6 +54,7 @@ public final class Shell {
                 case 'q' -> quit = true;
                 case 'h' -> cmdHelp();
                 case 't' -> cmdTest(field);
+                case 'd' -> cmdDistance(field);
                 default -> error("not a valid command");
             }
         }
@@ -169,8 +170,9 @@ public final class Shell {
         }
     }
 
-    private static void cmdDistance(String[] tokens, Field field) {
-
+    private static void cmdDistance(Field field) {
+        IdentDistPairs minDistancePairs = field.getMinDistance();
+        System.out.println(minDistancePairs.toString());
     }
 
     /**
