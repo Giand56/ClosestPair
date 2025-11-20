@@ -16,8 +16,14 @@ public class Pair implements Comparable<Pair> {
      * @param p2 second point
      */
     public Pair(Point p1, Point p2) {
-        this.p1 = p1;
-        this.p2 = p2;
+        if (p1.getX() < p2.getX()) {
+            this.p1 = p1;
+            this.p2 = p2;
+        }
+        else {
+            this.p1 = p2;
+            this.p2 = p1;
+        }
     }
 
     /**
