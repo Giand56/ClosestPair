@@ -19,8 +19,16 @@ public class Pair implements Comparable<Pair> {
         if (p1.getX() < p2.getX()) {
             this.p1 = p1;
             this.p2 = p2;
-        }
-        else {
+        } else if (p1.getX() == p2.getX()) {
+            if (p1.getY() < p2.getY()) {
+                this.p1 = p1;
+                this.p2 = p2;
+            }
+            else {
+                this.p1 = p2;
+                this.p2 = p1;
+            }
+        } else {
             this.p1 = p2;
             this.p2 = p1;
         }
@@ -53,9 +61,14 @@ public class Pair implements Comparable<Pair> {
      * @return returns a number < 0 if this < p and a number > 0 if this < p
      */
     public int compareTo(Pair other) {
-        int thisIntDistance = Math.toIntExact(Math.round(this.getDistance()));
-        int otherIntDistance = Math.toIntExact(Math.round(other.getDistance()));
+        double diff = this.getDistance() - other.getDistance();
 
-        return thisIntDistance - otherIntDistance;
+        if (Math.abs(diff) < 1e-9) {
+            return 0;
+        } else if (diff < 0) {
+            return -1;
+        } else {
+            return 1;
+        }
     }
 }

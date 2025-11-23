@@ -36,6 +36,7 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
 
     public String toString() {
         DecimalFormat df = new DecimalFormat("#.##");
+        df.setMinimumFractionDigits(2);
         String distanceString = df.format(distance);
         System.out.println("distance: " + distanceString);
         StringBuilder sb = new StringBuilder();
@@ -56,11 +57,13 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
     }
 
     public boolean combine (IdentDistPairs identDistPairs) {
-        if (identDistPairs.getDistance() == distance) {
-            list.addAll(identDistPairs.getPairs());
-            return true;
+        if (identDistPairs != null) {
+            if (Math.abs(identDistPairs.getDistance() - distance) < 1e-9) {
+                list.addAll(identDistPairs.getPairs());
+                return true;
+            }
         }
-        else return false;
+        return false;
     }
 
     public void addPair (Pair p) {

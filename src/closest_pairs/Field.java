@@ -131,8 +131,10 @@ public class Field {
             }
         }
         else {
-            List<Point> subList1 = list.subList(0,halfListSize);
-            List<Point> subList2 = list.subList(halfListSize,listSize);
+            List<Point> subList1
+                    = new ArrayList<>(list.subList(0, halfListSize));
+            List<Point> subList2
+                    = new ArrayList<>(list.subList(halfListSize, listSize));
             Field field1 = new Field(subList1);
             Field field2 = new Field(subList2);
 
@@ -146,13 +148,11 @@ public class Field {
     }
 
     private void conquer(Field field1, Field field2) {
-        Point leftPoint = field1.list.getLast();
-        Point rightPoint = field2.list.getFirst();
+        Point leftPoint = field1.list.get(field1.list.size() - 1);
+        Point rightPoint = field2.list.get(0);
 
         int leftX = leftPoint.getX();
         int rightX = rightPoint.getX();
-
-        int seperatorX = Math.abs(leftX - rightX);
 
         Seperator seperator
                 = new Seperator(leftX, field1, field2);
@@ -162,9 +162,10 @@ public class Field {
         IdentDistPairs sepIdentDistPairs = seperator.getMinSepDist(minDistance);
 
         if (sepIdentDistPairs != null) {
-            if (sepIdentDistPairs.getDistance() < minDistance) {
+            double sepDistance = sepIdentDistPairs.getDistance();
+            if (sepDistance < minDistance) {
                 identDistPairs = sepIdentDistPairs;
-            } else if (sepIdentDistPairs.getDistance() == minDistance) {
+            } else if (Math.abs(sepDistance - minDistance) < 1e-9) {
                 identDistPairs.combine(sepIdentDistPairs);
             }
         }
@@ -172,7 +173,8 @@ public class Field {
 
     private void setMinIdentDistPairs (Field field1, Field field2) {
         minDistance = Math.min(field1.minDistance, field2.minDistance);
-        boolean equalDistance = field1.identDistPairs.combine(field2.identDistPairs);
+        boolean equalDistance
+                = field1.identDistPairs.combine(field2.identDistPairs);
         if (!equalDistance) {
             if(minDistance == field1.minDistance) {
                 identDistPairs = field1.identDistPairs;
@@ -181,6 +183,7 @@ public class Field {
                 identDistPairs = field2.identDistPairs;
             }
         }
+        else identDistPairs = field1.identDistPairs;
     }
 
     private double getMinDistance3() {
@@ -189,7 +192,7 @@ public class Field {
         Point p3 = list.get(2);
 
         Pair pair1 = new Pair(p1, p2);
-        Pair pair2 = new Pair(p1, p3);
+        Pair pair2 = new Pair(p2, p3);
         Pair pair3 = new Pair(p1, p3);
 
         double distance1 = pair1.getDistance();
@@ -199,13 +202,16 @@ public class Field {
         double minDistance
                 = Math.min(Math.min(distance1, distance2), distance3);
 
-        if (distance1 == minDistance) {
-            identDistPairs = new IdentDistPairs(minDistance, pair1);
-        } else if (distance2 == minDistance) {
-            identDistPairs = new IdentDistPairs(minDistance, pair2);
+        identDistPairs = new IdentDistPairs(minDistance);
+
+        if (Math.abs(distance1 - minDistance) < 1e-9) {
+            identDistPairs.addPair(pair1);
         }
-        else{
-            identDistPairs = new IdentDistPairs(minDistance, pair3);
+        if (Math.abs(distance2 - minDistance) < 1e-9) {
+            identDistPairs.addPair(pair2);
+        }
+        if (Math.abs(distance3 - minDistance) < 1e-9){
+            identDistPairs.addPair(pair3);
         }
 
         return minDistance;

@@ -21,6 +21,7 @@ public class Seperator {
     }
 
     public IdentDistPairs getMinSepDist(double minDistance) {
+        this.minDistance = minDistance;
         List<Point> pointsOnStrip;
         List<Point> leftList = fieldLeft.getList();
         for (Point p : leftList) {
@@ -45,7 +46,7 @@ public class Seperator {
         List<Point> strip = new ArrayList<>();
 
         for (Point p : allPoints) {
-            if (Math.abs(p.getX() - x) < minDistance) {
+            if (Math.abs(p.getX() - x) <= minDistance) {
                 strip.add(p);
             }
         }
@@ -63,7 +64,7 @@ public class Seperator {
                 Point compPoint = sortedY.get(j);
 
 
-                if (compPoint.getY() - p.getY() >= minDistance) {
+                if (Math.abs(compPoint.getY() - p.getY()) > minDistance) {
                     break;
                 }
 
