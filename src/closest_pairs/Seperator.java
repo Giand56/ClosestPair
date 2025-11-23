@@ -70,12 +70,14 @@ public class Seperator {
 
                 Pair pair = new Pair(p, compPoint);
                 double distance = pair.getDistance();
-                boolean fromDifferentFields = p.getFromLeft() != compPoint.getFromLeft();
+                double difference = Math.abs(distance - minDistance);
+                boolean fromDifferentFields
+                        = p.getFromLeft() != compPoint.getFromLeft();
 
                 if (distance < minDistance && fromDifferentFields) {
                     minDistance = distance;
                     identDistPairs = new IdentDistPairs(minDistance, pair);
-                } else if (Math.abs(distance - minDistance) < 1e-9 && fromDifferentFields) {
+                } else if (difference < 1e-9 && fromDifferentFields) {
                     if (identDistPairs == null) {
                         identDistPairs = new IdentDistPairs(minDistance, pair);
                     } else {

@@ -42,7 +42,9 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
         StringBuilder sb = new StringBuilder();
         sb.append("pairs: ");
         boolean moreThanOnePair = false;
-        Collections.sort(list);
+
+        PairComparatorXY pcXY = new PairComparatorXY();
+        Collections.sort(list, pcXY);
         for (Pair p : list) {
             Point p1 = p.getPoint1();
             Point p2 = p.getPoint2();
