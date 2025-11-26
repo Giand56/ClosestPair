@@ -132,7 +132,7 @@ public class Field {
     public IdentDistPairs getMinDistance() {
         Collections.sort(list);
         PointComparatorY pointcomparatorY = new PointComparatorY();
-        sortedListY = list;
+        sortedListY = new ArrayList<Point>(list);
         Collections.sort(sortedListY, pointcomparatorY);
         this.getMinDistanceRec();
         return identDistPairs;

@@ -15,7 +15,7 @@ public class PointComparatorY implements Comparator<Point> {
      *
      * @param p1 the first object to be compared.
      * @param p2 the second object to be compared.
-     * @return
+     * @return compare value
      */
     public int compare(Point p1, Point p2) {
         int difference = p1.getY() - p2.getY();
