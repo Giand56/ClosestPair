@@ -19,18 +19,9 @@ public class Pair implements Comparable<Pair> {
      * @param p2 second point
      */
     public Pair(Point p1, Point p2) {
-        if (p1.getX() < p2.getX()) {
+        if (p1.compareTo(p2) <= 0) {
             this.p1 = p1;
             this.p2 = p2;
-        } else if (p1.getX() == p2.getX()) {
-            if (p1.getY() < p2.getY()) {
-                this.p1 = p1;
-                this.p2 = p2;
-            }
-            else {
-                this.p1 = p2;
-                this.p2 = p1;
-            }
         } else {
             this.p1 = p2;
             this.p2 = p1;
@@ -59,6 +50,15 @@ public class Pair implements Comparable<Pair> {
     }
 
     /**
+     * getter method for the second point
+     *
+     * @return second point
+     */
+    public Point getPoint2 () {
+        return p2;
+    }
+
+    /**
      * returns a textual represenation of the pair
      *
      * @return textual representation of the pair
@@ -67,15 +67,6 @@ public class Pair implements Comparable<Pair> {
         StringBuilder sb = new StringBuilder();
         sb.append(p1.toString() + " - " + p2.toString());
         return sb.toString();
-    }
-
-    /**
-     * getter method for the second point
-     *
-     * @return second point
-     */
-    public Point getPoint2 () {
-        return p2;
     }
 
     /**

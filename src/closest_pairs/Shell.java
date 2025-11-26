@@ -204,7 +204,7 @@ public final class Shell {
                 COMMANDS:
                 • new field:  creates a new field
                 • add x y:    adds the point with coordinates (x, y)
-                • delete x:   deletes the point with coordinates (x, y)
+                • remove x:   deletes the point with coordinates (x, y)
                 • distance:   calculates the pairs with the lowest distance
                 • print:      prints the elements of the field
                 • quit:       terminates the program

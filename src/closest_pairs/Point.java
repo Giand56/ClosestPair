@@ -21,10 +21,20 @@ public class Point implements Comparable<Point>{
         this.y = y;
     }
 
+    /**
+     * checks if the point is from the left subfield
+     *
+     * @return true if the points is from left subfield
+     */
     public boolean getFromLeft() {
         return fromLeft;
     }
 
+    /**
+     * sets if the point is from the left subfield
+     *
+     * @param fromLeft passes if the point is on the left or the right subfield
+     */
     public void setFromLeft(boolean fromLeft) {
         this.fromLeft = fromLeft;
     }
@@ -63,7 +73,7 @@ public class Point implements Comparable<Point>{
     }
 
     /**
-     * checks if the passed point p is euqal to this point
+     * checks if the passed point p is equal to this point
      *
      * @param p passes the object to be compared
      * @return returns true if equal

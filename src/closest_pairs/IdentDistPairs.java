@@ -3,6 +3,7 @@ package closest_pairs;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -59,8 +60,10 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
         boolean moreThanOnePair = false;
 
         //appends the points to StringBuilder in the correct order
-        PairComparatorXY pcXY = new PairComparatorXY();
-        Collections.sort(list, pcXY);
+        Comparator<Pair> comp = Comparator
+                .comparing(Pair::getPoint1)
+                .thenComparing(Pair::getPoint2);
+        Collections.sort(list, comp);
         for (Pair p : list) {
             if (moreThanOnePair) {
                 sb.append(", ");

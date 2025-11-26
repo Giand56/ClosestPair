@@ -1,0 +1,68 @@
+/home/sebastian/.jdks/openjdk-24.0.1/bin/java -javaagent:/home/sebastian/Documents/idea-IC-251.25410.129/lib/idea_rt.jar=42471 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /home/sebastian/Documents/UNI/Prog2/ws2526progiiclp-fuchs174/bin closest_pairs.Shell
+cp> add 3 0
+cp> add 6 3
+cp> add 72 14
+cp> add -23 52
+cp> print
+points: (-23, 52), (3, 0), (6, 3), (72, 14)
+cp> remove 3 0
+cp> distance
+distance: 56.94
+pairs: (-23, 52) - (6, 3)
+cp> new
+cp> print
+points:
+cp> add 1
+Error! Command add needs 2 arguments
+cp> add h 2
+Error! argument needs to be an Integer
+cp> add 0 1
+cp> add 0 2
+cp> add 0 3
+cp> add 0 4
+cp> distance
+distance: 1.00
+pairs: (0, 1) - (0, 2), (0, 2) - (0, 3), (0, 3) - (0, 4)
+cp> print
+points: (0, 1), (0, 2), (0, 3), (0, 4)
+cp> remove 0 1
+cp> print
+points: (0, 2), (0, 3), (0, 4)
+cp> new
+cp> add -321 3214
+cp> add 334 -123
+cp> add 41 22
+cp> add 5253 4135
+cp> add -5235 532
+cp> add 41 27
+cp> add 46 27
+cp> d
+distance: 5.00
+pairs: (41, 22) - (41, 27), (41, 27) - (46, 27)
+cp> remove 41 22
+cp> remove 41 27
+cp> distance
+distance: 324.72
+pairs: (46, 27) - (334, -123)
+cp> new
+cp> print
+points:
+cp> distance
+Error! there are no points in the field
+cp> clean
+Error! not a valid command
+cp> help
+===============================
+WELCOME TO ClosestPoint
+===============================
+COMMANDS:
+• new field:  creates a new field
+• add x y:    adds the point with coordinates (x, y)
+• delete x:   deletes the point with coordinates (x, y)
+• distance:   calculates the pairs with the lowest distance
+• print:      prints the elements of the field
+• quit:       terminates the program
+===============================
+cp> quit
+
+Process finished with exit code 0
