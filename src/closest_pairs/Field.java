@@ -4,23 +4,45 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 /**
  * models a field for the points to be in
  *
  */
 public class Field {
 
-    List<Point> list = new ArrayList<Point>();
-    double minDistance;
-    IdentDistPairs identDistPairs;
+    private List<Point> list = new ArrayList<Point>();
+    protected double minDistance;
+    private IdentDistPairs identDistPairs;
+    private List<Point> sortedListY;
+    private final double EPSILON = 0.000001;
 
-    public Field(List<Point> list) {
+    /**
+     * constructs a new point with the given arguments
+     *
+     * @param list passes the list of Points
+     * @param sortedListY passes the same list, but sorted by Y
+     */
+    public Field(List<Point> list, List<Point> sortedListY) {
         this.list = list;
+        this.sortedListY = sortedListY;
     }
 
+    /**
+     * returns the current list of points
+     *
+     * @return list of points
+     */
     public List<Point> getList() {
         return list;
+    }
+
+    /**
+     * returns the current list of points, sorted by Y
+     *
+     * @return list of points sorted by Y
+     */
+    public List<Point> getSortedListY() {
+        return sortedListY;
     }
 
     /**
@@ -71,17 +93,6 @@ public class Field {
         if (!pointExists) {
             return false;
         }
-        removeHelper(x, y);
-        return true;
-    }
-
-    /**
-     * help method for remove, removes the point
-     *
-     * @param x x value of the point to be removed
-     * @param y y value of the point to be removed
-     */
-    public void removeHelper (int x, int y) {
         Point point = new Point(x, y);
         for (Point p : list) {
             if (p.equals(point)) {
@@ -89,6 +100,7 @@ public class Field {
             }
         }
         list.remove(point);
+        return true;
     }
 
     /**
@@ -111,66 +123,158 @@ public class Field {
         return sb.toString();
     }
 
+    /**
+     * calculates the pairs with the shortest distance in the field
+     *
+     * @return returns an IdentDistPairs, that contains the pairs with the
+     *         shortest distances in the field and the distance itself.
+     */
     public IdentDistPairs getMinDistance() {
         Collections.sort(list);
-        this.partition();
+        PointComparatorY pointcomparatorY = new PointComparatorY();
+        sortedListY = list;
+        Collections.sort(sortedListY, pointcomparatorY);
+        this.getMinDistanceRec();
         return identDistPairs;
     }
 
-    private Field partition() {
+    /**
+     * recursive part of the calculation, splits the field in multiple fields
+     * and calculates the smallest distance of those fields.Additionally, it
+     * gets the minDistance of the pairs in between the fields. Then it compares
+     * them to each other and finally sets the minDistance of the main field
+     * as well as the IdentDistPairs, which contains the Pairs with the shortest
+     * distance.
+     *
+     */
+    private void getMinDistanceRec() {
         int listSize = list.size();
         int halfListSize = listSize/2;
         boolean listSmallEnough = listSize <= 3;
+
+        //Base case for the recursion
         if (listSmallEnough) {
-            IdentDistPairs identPair;
-            if (listSize == 2) {
-                minDistance = getMinDistance2();
-            }
-            else {
-                minDistance = getMinDistance3();
-            }
+            bruteForce(listSize);
         }
+
+        //recursion, so the divide step
         else {
-            List<Point> subList1
+            //creates new subfields
+            List<Point> subListLeft
                     = new ArrayList<>(list.subList(0, halfListSize));
-            List<Point> subList2
+            List<Point> subListRight
                     = new ArrayList<>(list.subList(halfListSize, listSize));
-            Field field1 = new Field(subList1);
-            Field field2 = new Field(subList2);
 
-            field1.partition();
-            field2.partition();
+            //splits the sortedYList into the left and right list sorted by Y
+            List<Point> subListLeftY = new ArrayList<>();
+            List<Point> subListRightY = new ArrayList<>();
+            Point medianPoint = list.get(halfListSize);
+            splitYSortedList(medianPoint, subListRightY, subListLeftY);
 
+            //calls the recursion in the subfields
+            Field field1 = new Field(subListLeft, subListLeftY);
+            Field field2 = new Field(subListRight, subListRightY);
+            field1.getMinDistanceRec();
+            field2.getMinDistanceRec();
+
+            //conquer step
             conquer(field1, field2);
         }
-
-        return this;
     }
 
+    /**
+     * method for the conquer step, gets the minIdentDistPairs from the two
+     * subfields and sets it as the current. Also checks if the there are pairs
+     * with a shorter distance in between the two fields and if so sets
+     * the current IdentDistPairs as those. If there are only pairs with the
+     * same distance, it adds those to the IdentDistPairs.
+     *
+     * @param field1 left subfield
+     * @param field2 right subfield
+     */
     private void conquer(Field field1, Field field2) {
-        Point leftPoint = field1.list.get(field1.list.size() - 1);
-        Point rightPoint = field2.list.get(0);
-
-        int leftX = leftPoint.getX();
+        //gets the medianPoint
+        Point rightPoint = field2.list.getFirst();
         int rightX = rightPoint.getX();
 
-        Seperator seperator
-                = new Seperator(leftX, field1, field2);
-
+        //sets the minIdentDistPairs as the minimum of the subfields
         setMinIdentDistPairs(field1, field2);
 
+        //checks for Pairs with smaller distance in between the fields
+        Seperator seperator = new Seperator(rightX, field1, field2);
         IdentDistPairs sepIdentDistPairs = seperator.getMinSepDist(minDistance);
+        CompareSeparatorDistance(sepIdentDistPairs);
+    }
 
+    /**
+     * compares the minDistance of the Separator to the current one of the field
+     * and either replaces it, if the Separator has a smaller minDistance,
+     * adds it, if the minDistances are the same or does nothing if the
+     * Separator minDistance is smaller than the one of the field
+     *
+     * @param sepIdentDistPairs passes the IdentDistPairs that is to compare
+     */
+    private void CompareSeparatorDistance(IdentDistPairs sepIdentDistPairs) {
         if (sepIdentDistPairs != null) {
             double sepDistance = sepIdentDistPairs.getDistance();
             if (sepDistance < minDistance) {
                 identDistPairs = sepIdentDistPairs;
-            } else if (Math.abs(sepDistance - minDistance) < 1e-9) {
+            } else if (Math.abs(sepDistance - minDistance) < EPSILON) {
                 identDistPairs.combine(sepIdentDistPairs);
             }
         }
     }
 
+    /**
+     * splits the current sortedListY by their X-Coordinate and puts them into
+     * the given right and left list, which are automatically sorted by Y
+     *
+     * @param medianPoint passes the Point that splits the 2 lists
+     * @param subListRightY passes the right list that is to be filled
+     * @param subListLeftY passes the left list that is to be filled
+     */
+    private void splitYSortedList (Point medianPoint,
+                                      List<Point> subListRightY,
+                                      List<Point> subListLeftY) {
+        int medianX = medianPoint.getX();
+        int medianY = medianPoint.getY();
+
+        //adds each point to the correct list
+        for (Point p : list) {
+            boolean equalX = p.getX() == medianX;
+            if (p.getX() < medianX || equalX && p.getY() < medianY) {
+                subListLeftY.add(p);
+            }
+            else {
+                subListRightY.add(p);
+            }
+        }
+    }
+
+    /**
+     * gets the smallest distance of the current field for listSize <= 3 and
+     * sets the identDistPairs
+     *
+     * @param listSize passes the listSize to get into the right case
+     */
+    private void bruteForce (int listSize) {
+        if (listSize == 2) {
+            minDistance = getMinDistance2();
+        }
+        else {
+            minDistance = getMinDistance3();
+        }
+    }
+
+    /**
+     * compares the identDistPairs of the given field and either sets the
+     * identDistPairs of the current field, if one minDistance is greater
+     * or sets the combined identDistPairs as the current if the minDistances
+     * are the same
+     *
+     * @param field1 passes the left field
+     * @param field2 passes the right field
+     */
     private void setMinIdentDistPairs (Field field1, Field field2) {
         minDistance = Math.min(field1.minDistance, field2.minDistance);
         boolean equalDistance
@@ -186,6 +290,12 @@ public class Field {
         else identDistPairs = field1.identDistPairs;
     }
 
+    /**
+     * gets the minDistance if the field contains 3 points and sets the
+     * identDistPairs
+     *
+     * @return returns the minDistance
+     */
     private double getMinDistance3() {
         Point p1 = list.get(0);
         Point p2 = list.get(1);
@@ -204,19 +314,25 @@ public class Field {
 
         identDistPairs = new IdentDistPairs(minDistance);
 
-        if (Math.abs(distance1 - minDistance) < 1e-9) {
+        if (Math.abs(distance1 - minDistance) < EPSILON) {
             identDistPairs.addPair(pair1);
         }
-        if (Math.abs(distance2 - minDistance) < 1e-9) {
+        if (Math.abs(distance2 - minDistance) < EPSILON) {
             identDistPairs.addPair(pair2);
         }
-        if (Math.abs(distance3 - minDistance) < 1e-9){
+        if (Math.abs(distance3 - minDistance) < EPSILON){
             identDistPairs.addPair(pair3);
         }
 
         return minDistance;
     }
 
+    /**
+     * gets the minDistance if the field contains 2 points and sets the
+     * identDistPairs
+     *
+     * @return returns the minDistance
+     */
     private double getMinDistance2() {
         Point p1 = list.get(0);
         Point p2 = list.get(1);

@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * acts as a user input
@@ -35,7 +36,8 @@ public final class Shell {
      * @throws IOException throws IOException
      */
     private static void execute(BufferedReader stdin) throws IOException {
-        Field field = new Field(new ArrayList<Point>());
+        List<Point> emptyList = new ArrayList<Point>();
+        Field field = new Field(emptyList, emptyList);
         boolean quit = false;
         while (!quit) {
             System.out.print(PROMT);
@@ -43,26 +45,21 @@ public final class Shell {
             if (input == null) {
                 break;
             }
+            emptyList = new ArrayList<Point>();
 
             String[] tokens = input.trim().split("\\s+");
 
             switch (input.charAt(0)) {
-                case 'n' -> field = new Field(new ArrayList<Point>());
+                case 'n' -> field = new Field(emptyList, emptyList);
                 case 'a' -> cmdAdd(tokens, field);
                 case 'r' -> cmdRemove(tokens, field);
                 case 'p' -> cmdPrint(tokens, field);
                 case 'q' -> quit = true;
                 case 'h' -> cmdHelp();
-                case 't' -> cmdTest(field);
                 case 'd' -> cmdDistance(field);
                 default -> error("not a valid command");
             }
         }
-    }
-
-    private static void cmdTest(Field field) {
-        IdentDistPairs minDistancePairs = field.getMinDistance();
-        System.out.println(minDistancePairs.getDistance());
     }
 
     /**
@@ -171,8 +168,14 @@ public final class Shell {
     }
 
     private static void cmdDistance(Field field) {
-        IdentDistPairs minDistancePairs = field.getMinDistance();
-        System.out.println(minDistancePairs.toString());
+        if (!field.getList().isEmpty()) {
+            IdentDistPairs minDistancePairs = field.getMinDistance();
+            System.out.println(minDistancePairs.toString());
+        }
+        else {
+            error("there are no points in the field");
+        }
+
     }
 
     /**

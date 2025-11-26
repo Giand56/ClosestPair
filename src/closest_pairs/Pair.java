@@ -9,8 +9,11 @@ public class Pair implements Comparable<Pair> {
     private Point p1;
     private Point p2;
 
+    private final double EPSILON = 0.000001;
+
     /**
-     * constructs a pair with the two passed points
+     * constructs a pair with the two passed points and saves them in the right
+     * order
      *
      * @param p1 first point
      * @param p2 second point
@@ -46,10 +49,31 @@ public class Pair implements Comparable<Pair> {
         return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2));
     }
 
+    /**
+     * getter method for the first point
+     *
+     * @return first point
+     */
     public Point getPoint1 () {
         return p1;
     }
 
+    /**
+     * returns a textual represenation of the pair
+     *
+     * @return textual representation of the pair
+     */
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(p1.toString() + " - " + p2.toString());
+        return sb.toString();
+    }
+
+    /**
+     * getter method for the second point
+     *
+     * @return second point
+     */
     public Point getPoint2 () {
         return p2;
     }
@@ -63,7 +87,7 @@ public class Pair implements Comparable<Pair> {
     public int compareTo(Pair other) {
         double diff = this.getDistance() - other.getDistance();
 
-        if (Math.abs(diff) < 1e-9) {
+        if (Math.abs(diff) < EPSILON) {
             return 0;
         } else if (diff < 0) {
             return -1;

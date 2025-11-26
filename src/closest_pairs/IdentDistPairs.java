@@ -6,15 +6,22 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * saves a list of pairs with the same distance
+ * saves a list of pairs with the same distance as well as the value of the
+ * distance
  *
  */
 public class IdentDistPairs implements Comparable<IdentDistPairs>{
 
     private double distance;
     List<Pair> list = new ArrayList<Pair>();
+    private final double EPSILON = 0.000001;
 
 
+    /**
+     * constructs an IdentDistPairs and sets the given distance
+     *
+     * @param distance passes the distance
+     */
     public IdentDistPairs (double distance) {
         this.distance = distance;
     }
@@ -34,33 +41,47 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
         return Math.toIntExact(Math.round(this.distance - other.distance));
     }
 
+    /**
+     * returns a textual representation of the identDistPairs
+     *
+     * @return textual representation
+     */
     public String toString() {
+        //prepares the distance in the right string format
         DecimalFormat df = new DecimalFormat("#.##");
         df.setMinimumFractionDigits(2);
         String distanceString = df.format(distance);
+
+        //appends the prompt to the string as well as the distance
         System.out.println("distance: " + distanceString);
         StringBuilder sb = new StringBuilder();
         sb.append("pairs: ");
         boolean moreThanOnePair = false;
 
+        //appends the points to StringBuilder in the correct order
         PairComparatorXY pcXY = new PairComparatorXY();
         Collections.sort(list, pcXY);
         for (Pair p : list) {
-            Point p1 = p.getPoint1();
-            Point p2 = p.getPoint2();
             if (moreThanOnePair) {
                 sb.append(", ");
             }
-            sb.append("(" + p1.getX() + ", " + p1.getY() +
-                    ") - (" + p2.getX() + ", " + p2.getY()+ ")");
+            sb.append(p.toString());
             moreThanOnePair = true;
         }
         return sb.toString();
     }
 
+    /**
+     * checks if the distance of the two identDistPairs is equal, returns false
+     * if they are not and adds the pairs of the given identDistPairs to the
+     * current identDistPairs if they're distances are equal.
+     *
+     * @param identDistPairs passes the identDistPairs to be combined
+     * @return true if equal distances and false if not equal
+     */
     public boolean combine (IdentDistPairs identDistPairs) {
         if (identDistPairs != null) {
-            if (Math.abs(identDistPairs.getDistance() - distance) < 1e-9) {
+            if (Math.abs(identDistPairs.getDistance() - distance) < EPSILON) {
                 list.addAll(identDistPairs.getPairs());
                 return true;
             }
@@ -68,6 +89,11 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
         return false;
     }
 
+    /**
+     * adds the given pair to the identDistPairs
+     *
+     * @param p passes the point that is to be added
+     */
     public void addPair (Pair p) {
         if (!list.contains(p)) {
             list.add(p);
@@ -77,12 +103,17 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
     /**
      * getter method for distance
      *
-     * @return returns the distance value
+     * @return distance value
      */
     public double getDistance() {
         return distance;
     }
 
+    /**
+     * getter method for the pairs
+     *
+     * @return list of pairs
+     */
     public List<Pair> getPairs() {
         return list;
     }
