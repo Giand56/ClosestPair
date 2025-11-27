@@ -2,6 +2,7 @@ package closest_pairs;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -130,10 +131,15 @@ public class Field {
      *         shortest distances in the field and the distance itself.
      */
     public IdentDistPairs getMinDistance() {
+        //sort one list by X and one by Y
         Collections.sort(list);
-        PointComparatorY pointcomparatorY = new PointComparatorY();
+        Comparator<Point> pointComparatorY = Comparator
+                .comparingInt(Point::getY)
+                .thenComparingInt(Point::getX);
         sortedListY = new ArrayList<Point>(list);
-        Collections.sort(sortedListY, pointcomparatorY);
+        Collections.sort(sortedListY, pointComparatorY);
+
+        //start the recursion
         this.getMinDistanceRec();
         return identDistPairs;
     }
@@ -201,8 +207,8 @@ public class Field {
         setMinIdentDistPairs(field1, field2);
 
         //checks for Pairs with smaller distance in between the fields
-        Seperator seperator = new Seperator(rightX, field1, field2);
-        IdentDistPairs sepIdentDistPairs = seperator.getMinSepDist(minDistance);
+        Seperator sep = new Seperator(rightX, field1, field2, sortedListY);
+        IdentDistPairs sepIdentDistPairs = sep.getMinSepDist(minDistance);
         CompareSeparatorDistance(sepIdentDistPairs);
     }
 
@@ -240,7 +246,7 @@ public class Field {
         int medianY = medianPoint.getY();
 
         //adds each point to the correct list
-        for (Point p : list) {
+        for (Point p : sortedListY) {
             boolean equalX = p.getX() == medianX;
             if (p.getX() < medianX || equalX && p.getY() < medianY) {
                 subListLeftY.add(p);

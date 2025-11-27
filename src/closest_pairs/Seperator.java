@@ -17,6 +17,7 @@ public class Seperator {
     double minDistance;
     IdentDistPairs identDistPairs;
     private final double EPSILON = 0.000001;
+    private List<Point> allPointsY;
 
     /**
      * constructs a separator with the given X-coordinate and the two subfields
@@ -25,11 +26,13 @@ public class Seperator {
      * @param fieldLeft passes the left field
      * @param fieldRight passes the right field
      */
-    public Seperator(int x, Field fieldLeft, Field fieldRight) {
+    public Seperator(int x, Field fieldLeft, Field fieldRight,
+                     List<Point> allPointsY) {
         this.x = x;
         this.fieldLeft = fieldLeft;
         this.fieldRight = fieldRight;
         minDistance = Math.min(fieldLeft.minDistance, fieldRight.minDistance);
+        this.allPointsY = allPointsY;
     }
 
     /**
@@ -53,13 +56,8 @@ public class Seperator {
             p.setFromLeft(false);
         }
 
-        //creates a list with all the sorted points of the two fields
-        List<Point> allPointsSortedY = new ArrayList<>();
-        allPointsSortedY.addAll(leftListSortedY);
-        allPointsSortedY.addAll(rightListSortedY);
-
         //gets the strip points and calculates pairs with the shortest distance
-        pointsOnStripSortedY = getPointsOnStrip(allPointsSortedY);
+        pointsOnStripSortedY = getPointsOnStrip(allPointsY);
         getMinDistanceStrip(pointsOnStripSortedY);
 
         return identDistPairs;
