@@ -13,7 +13,7 @@ import java.util.List;
 public class IdentDistPairs implements Comparable<IdentDistPairs> {
 
     private double distance;
-    List<Pair> list = new ArrayList<Pair>();
+    private List<Pair> list = new ArrayList<Pair>();
     private final double EPSILON = 0.000001;
 
 
@@ -26,6 +26,13 @@ public class IdentDistPairs implements Comparable<IdentDistPairs> {
         this.distance = distance;
     }
 
+    /**
+     * constructs an IdentDistPairs ana sets the given distance as well as
+     * adding the first pair that is given
+     *
+     * @param distance passes the distance
+     * @param pair passes the first pair
+     */
     public IdentDistPairs(double distance, Pair pair) {
         this.distance = distance;
         this.list.add(pair);
@@ -35,7 +42,7 @@ public class IdentDistPairs implements Comparable<IdentDistPairs> {
      * compares the objects by their distance values
      *
      * @param other the object to be compared.
-     * @return
+     * @return compare value
      */
     public int compareTo(IdentDistPairs other) {
         return Math.toIntExact(Math.round(this.distance - other.distance));

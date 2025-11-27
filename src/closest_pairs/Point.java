@@ -81,7 +81,9 @@ public class Point implements Comparable<Point> {
         boolean isEqual;
         if (this.compareTo(p) == 0) {
             isEqual = true;
-        } else isEqual = false;
+        } else {
+            isEqual = false;
+        }
         return isEqual;
     }
 

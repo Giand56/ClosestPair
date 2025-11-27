@@ -287,7 +287,9 @@ public class Field {
             } else {
                 identDistPairs = field2.identDistPairs;
             }
-        } else identDistPairs = field1.identDistPairs;
+        } else {
+            identDistPairs = field1.identDistPairs;
+        }
     }
 
     /**

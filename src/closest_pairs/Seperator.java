@@ -1,7 +1,6 @@
 package closest_pairs;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -9,21 +8,22 @@ import java.util.List;
  */
 public class Seperator {
 
-    int x;
-    Pair pair;
-    Field fieldLeft;
-    Field fieldRight;
-    double minDistance;
-    IdentDistPairs identDistPairs;
+    private int x;
+    private Field fieldLeft;
+    private Field fieldRight;
+    private double minDistance;
+    private IdentDistPairs identDistPairs;
     private final double EPSILON = 0.000001;
     private List<Point> allPointsY;
 
     /**
      * constructs a separator with the given X-coordinate and the two subfields
+     * as well as all the points from the two subfields sorted by Y
      *
      * @param x          passes the X-coordinate
      * @param fieldLeft  passes the left field
      * @param fieldRight passes the right field
+     * @param allPointsY passes the list of Points sorted by Y
      */
     public Seperator(int x, Field fieldLeft, Field fieldRight,
                      List<Point> allPointsY) {
