@@ -9,9 +9,8 @@ import java.util.List;
 /**
  * saves a list of pairs with the same distance as well as the value of the
  * distance
- *
  */
-public class IdentDistPairs implements Comparable<IdentDistPairs>{
+public class IdentDistPairs implements Comparable<IdentDistPairs> {
 
     private double distance;
     List<Pair> list = new ArrayList<Pair>();
@@ -23,11 +22,11 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
      *
      * @param distance passes the distance
      */
-    public IdentDistPairs (double distance) {
+    public IdentDistPairs(double distance) {
         this.distance = distance;
     }
 
-    public IdentDistPairs (double distance, Pair pair) {
+    public IdentDistPairs(double distance, Pair pair) {
         this.distance = distance;
         this.list.add(pair);
     }
@@ -82,7 +81,7 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
      * @param identDistPairs passes the identDistPairs to be combined
      * @return true if equal distances and false if not equal
      */
-    public boolean combine (IdentDistPairs identDistPairs) {
+    public boolean combine(IdentDistPairs identDistPairs) {
         if (identDistPairs != null) {
             if (Math.abs(identDistPairs.getDistance() - distance) < EPSILON) {
                 list.addAll(identDistPairs.getPairs());
@@ -97,7 +96,7 @@ public class IdentDistPairs implements Comparable<IdentDistPairs>{
      *
      * @param p passes the point that is to be added
      */
-    public void addPair (Pair p) {
+    public void addPair(Pair p) {
         if (!list.contains(p)) {
             list.add(p);
         }

@@ -7,7 +7,6 @@ import java.util.List;
 
 /**
  * models a field for the points to be in
- *
  */
 public class Field {
 
@@ -20,7 +19,7 @@ public class Field {
     /**
      * constructs a new point with the given arguments
      *
-     * @param list passes the list of Points
+     * @param list        passes the list of Points
      * @param sortedListY passes the same list, but sorted by Y
      */
     public Field(List<Point> list, List<Point> sortedListY) {
@@ -73,7 +72,7 @@ public class Field {
      * @return returns true if the adding was successful
      */
     public boolean add(int x, int y) {
-        Point point = new Point(x,y);
+        Point point = new Point(x, y);
         boolean pointExists = contains(x, y);
         if (pointExists) {
             return false;
@@ -128,7 +127,7 @@ public class Field {
      * calculates the pairs with the shortest distance in the field
      *
      * @return returns an IdentDistPairs, that contains the pairs with the
-     *         shortest distances in the field and the distance itself.
+     * shortest distances in the field and the distance itself.
      */
     public IdentDistPairs getMinDistance() {
         //sort one list by X and one by Y
@@ -151,11 +150,10 @@ public class Field {
      * them to each other and finally sets the minDistance of the main field
      * as well as the IdentDistPairs, which contains the Pairs with the shortest
      * distance.
-     *
      */
     private void getMinDistanceRec() {
         int listSize = list.size();
-        int halfListSize = listSize/2;
+        int halfListSize = listSize / 2;
         boolean listSmallEnough = listSize <= 3;
 
         //Base case for the recursion
@@ -235,13 +233,13 @@ public class Field {
      * splits the current sortedListY by their X-Coordinate and puts them into
      * the given right and left list, which are automatically sorted by Y
      *
-     * @param medianPoint passes the Point that splits the 2 lists
+     * @param medianPoint   passes the Point that splits the 2 lists
      * @param subListRightY passes the right list that is to be filled
-     * @param subListLeftY passes the left list that is to be filled
+     * @param subListLeftY  passes the left list that is to be filled
      */
-    private void splitYSortedList (Point medianPoint,
-                                      List<Point> subListRightY,
-                                      List<Point> subListLeftY) {
+    private void splitYSortedList(Point medianPoint,
+                                  List<Point> subListRightY,
+                                  List<Point> subListLeftY) {
         int medianX = medianPoint.getX();
         int medianY = medianPoint.getY();
 
@@ -250,8 +248,7 @@ public class Field {
             boolean equalX = p.getX() == medianX;
             if (p.getX() < medianX || equalX && p.getY() < medianY) {
                 subListLeftY.add(p);
-            }
-            else {
+            } else {
                 subListRightY.add(p);
             }
         }
@@ -263,11 +260,10 @@ public class Field {
      *
      * @param listSize passes the listSize to get into the right case
      */
-    private void bruteForce (int listSize) {
+    private void bruteForce(int listSize) {
         if (listSize == 2) {
             minDistance = getMinDistance2();
-        }
-        else {
+        } else {
             minDistance = getMinDistance3();
         }
     }
@@ -281,19 +277,17 @@ public class Field {
      * @param field1 passes the left field
      * @param field2 passes the right field
      */
-    private void setMinIdentDistPairs (Field field1, Field field2) {
+    private void setMinIdentDistPairs(Field field1, Field field2) {
         minDistance = Math.min(field1.minDistance, field2.minDistance);
         boolean equalDistance
                 = field1.identDistPairs.combine(field2.identDistPairs);
         if (!equalDistance) {
-            if(minDistance == field1.minDistance) {
+            if (minDistance == field1.minDistance) {
                 identDistPairs = field1.identDistPairs;
-            }
-            else {
+            } else {
                 identDistPairs = field2.identDistPairs;
             }
-        }
-        else identDistPairs = field1.identDistPairs;
+        } else identDistPairs = field1.identDistPairs;
     }
 
     /**
@@ -326,7 +320,7 @@ public class Field {
         if (Math.abs(distance2 - minDistance) < EPSILON) {
             identDistPairs.addPair(pair2);
         }
-        if (Math.abs(distance3 - minDistance) < EPSILON){
+        if (Math.abs(distance3 - minDistance) < EPSILON) {
             identDistPairs.addPair(pair3);
         }
 

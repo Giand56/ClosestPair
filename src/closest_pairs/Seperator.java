@@ -6,7 +6,6 @@ import java.util.List;
 
 /**
  * models the separator that separates the two subfields
- *
  */
 public class Seperator {
 
@@ -22,8 +21,8 @@ public class Seperator {
     /**
      * constructs a separator with the given X-coordinate and the two subfields
      *
-     * @param x passes the X-coordinate
-     * @param fieldLeft passes the left field
+     * @param x          passes the X-coordinate
+     * @param fieldLeft  passes the left field
      * @param fieldRight passes the right field
      */
     public Seperator(int x, Field fieldLeft, Field fieldRight,

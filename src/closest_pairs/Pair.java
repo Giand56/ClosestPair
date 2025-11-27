@@ -2,7 +2,6 @@ package closest_pairs;
 
 /**
  * models a pair of two points
- *
  */
 public class Pair implements Comparable<Pair> {
 
@@ -45,7 +44,7 @@ public class Pair implements Comparable<Pair> {
      *
      * @return first point
      */
-    public Point getPoint1 () {
+    public Point getPoint1() {
         return p1;
     }
 
@@ -54,7 +53,7 @@ public class Pair implements Comparable<Pair> {
      *
      * @return second point
      */
-    public Point getPoint2 () {
+    public Point getPoint2() {
         return p2;
     }
 

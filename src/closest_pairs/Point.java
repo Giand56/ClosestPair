@@ -2,9 +2,8 @@ package closest_pairs;
 
 /**
  * models the points for the field
- *
  */
-public class Point implements Comparable<Point>{
+public class Point implements Comparable<Point> {
 
     private int x;
     private int y;
@@ -16,7 +15,7 @@ public class Point implements Comparable<Point>{
      * @param x passes the x value
      * @param y passes the y value
      */
-    public Point(int x, int y){
+    public Point(int x, int y) {
         this.x = x;
         this.y = y;
     }
@@ -78,12 +77,11 @@ public class Point implements Comparable<Point>{
      * @param p passes the object to be compared
      * @return returns true if equal
      */
-    public boolean equals(Point p){
+    public boolean equals(Point p) {
         boolean isEqual;
         if (this.compareTo(p) == 0) {
             isEqual = true;
-        }
-        else isEqual = false;
+        } else isEqual = false;
         return isEqual;
     }
 
@@ -92,7 +90,7 @@ public class Point implements Comparable<Point>{
      *
      * @return returns the String representation
      */
-    public String toString(){
+    public String toString() {
         return "(" + this.x + ", " + this.y + ")";
     }
 }

@@ -83,7 +83,9 @@ public final class Shell {
             error("Command " + tokens[0] + " needs " + arguments
                     + " arguments");
             return false;
-        } else return true;
+        } else {
+            return true;
+        }
     }
 
     /**
@@ -124,7 +126,7 @@ public final class Shell {
      * excecutes the add command
      *
      * @param tokens passes the input String
-     * @param field passes the field to which the point is to be added
+     * @param field  passes the field to which the point is to be added
      */
     private static void cmdAdd(String[] tokens, Field field) {
         boolean isLongEnough = isLongEnough(tokens, 2);
@@ -147,7 +149,7 @@ public final class Shell {
      * excecutes the remove command
      *
      * @param tokens passes the input String
-     * @param field passes the field from which the point is to be removed
+     * @param field  passes the field from which the point is to be removed
      */
     private static void cmdRemove(String[] tokens, Field field) {
         boolean isLongEnough = isLongEnough(tokens, 2);
@@ -171,30 +173,27 @@ public final class Shell {
         if (!field.getList().isEmpty()) {
             IdentDistPairs minDistancePairs = field.getMinDistance();
             System.out.println(minDistancePairs.toString());
-        }
-        else {
+        } else {
             error("there are no points in the field");
         }
-
     }
 
     /**
      * excecutes the print command
      *
      * @param tokens passes the input String
-     * @param field passes the field to be printed
+     * @param field  passes the field to be printed
      */
     private static void cmdPrint(String[] tokens, Field field) {
         boolean isLongEnough = isLongEnough(tokens, 0);
         String result = field.toString();
         if (isLongEnough) {
-           System.out.println(result);
+            System.out.println(result);
         }
     }
 
     /**
      * prints the help text
-     *
      */
     private static void cmdHelp() {
         System.out.println("""
