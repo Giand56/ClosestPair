@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * models the separator that separates the two subfields
  */
-public class Seperator {
+public class Separator {
 
     private int x;
     private Field fieldLeft;
@@ -24,7 +24,7 @@ public class Seperator {
      * @param fieldRight passes the right field
      * @param allPointsY passes the list of Points sorted by Y
      */
-    public Seperator(int x, Field fieldLeft, Field fieldRight,
+    public Separator(int x, Field fieldLeft, Field fieldRight,
                      List<Point> allPointsY) {
         this.x = x;
         this.fieldLeft = fieldLeft;

@@ -205,7 +205,7 @@ public class Field {
         setMinIdentDistPairs(field1, field2);
 
         //checks for Pairs with smaller distance in between the fields
-        Seperator sep = new Seperator(rightX, field1, field2, sortedListY);
+        Separator sep = new Separator(rightX, field1, field2, sortedListY);
         IdentDistPairs sepIdentDistPairs = sep.getMinSepDist(minDistance);
         CompareSeparatorDistance(sepIdentDistPairs);
     }
