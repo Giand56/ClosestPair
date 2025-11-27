@@ -14,7 +14,7 @@ public class Field {
     protected double minDistance;
     private IdentDistPairs identDistPairs;
     private List<Point> sortedListY;
-    private final double EPSILON = 0.000001;
+    public static final double EPSILON = 0.000001;
 
     /**
      * constructs a new point with the given arguments

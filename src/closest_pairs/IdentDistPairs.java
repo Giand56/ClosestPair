@@ -14,8 +14,6 @@ public class IdentDistPairs implements Comparable<IdentDistPairs> {
 
     private double distance;
     private List<Pair> list = new ArrayList<Pair>();
-    private final double EPSILON = 0.000001;
-
 
     /**
      * constructs an IdentDistPairs and sets the given distance
@@ -90,7 +88,8 @@ public class IdentDistPairs implements Comparable<IdentDistPairs> {
      */
     public boolean combine(IdentDistPairs identDistPairs) {
         if (identDistPairs != null) {
-            if (Math.abs(identDistPairs.getDistance() - distance) < EPSILON) {
+            double compDistance = identDistPairs.getDistance();
+            if (Math.abs(compDistance - distance) < Field.EPSILON) {
                 list.addAll(identDistPairs.getPairs());
                 return true;
             }

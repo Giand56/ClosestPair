@@ -8,8 +8,6 @@ public class Pair implements Comparable<Pair> {
     private Point p1;
     private Point p2;
 
-    private final double EPSILON = 0.000001;
-
     /**
      * constructs a pair with the two passed points and saves them in the right
      * order
@@ -77,7 +75,7 @@ public class Pair implements Comparable<Pair> {
     public int compareTo(Pair other) {
         double diff = this.getDistance() - other.getDistance();
 
-        if (Math.abs(diff) < EPSILON) {
+        if (Math.abs(diff) < Field.EPSILON) {
             return 0;
         } else if (diff < 0) {
             return -1;

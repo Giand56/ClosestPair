@@ -13,7 +13,6 @@ public class Seperator {
     private Field fieldRight;
     private double minDistance;
     private IdentDistPairs identDistPairs;
-    private final double EPSILON = 0.000001;
     private List<Point> allPointsY;
 
     /**
@@ -112,7 +111,7 @@ public class Seperator {
                 if (distance < minDistance && fromDifferentFields) {
                     minDistance = distance;
                     identDistPairs = new IdentDistPairs(minDistance, pair);
-                } else if (difference < EPSILON && fromDifferentFields) {
+                } else if (difference < Field.EPSILON && fromDifferentFields) {
                     if (identDistPairs == null) {
                         identDistPairs = new IdentDistPairs(minDistance, pair);
                     } else {
